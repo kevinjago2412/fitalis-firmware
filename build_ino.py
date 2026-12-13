@@ -5,17 +5,15 @@ Run from anywhere:
     python3 build_ino.py
 
 Output:
-    /sdcard/Projects/fitalis-firmware/FITALIS/FITALIS.ino
-    /root/fitalis-ino-test/src/main.cpp   (for CI verification)
+    legacy-core/FITALIS_core.ino, next to this script
 """
 from __future__ import annotations
 
 import os
 import re
 
-SRC = "/root/fitalis-firmware"
-OUT_DIR = "/sdcard/Projects/fitalis-firmware/FITALIS"
-CI_PROJ = "/root/fitalis-ino-test"
+SRC = os.path.dirname(os.path.abspath(__file__))
+OUT_DIR = os.path.join(SRC, "legacy-core")
 
 
 def read(rel: str) -> str:
@@ -24,7 +22,7 @@ def read(rel: str) -> str:
 
 
 def strip_local_includes(text: str) -> str:
-    """Drop #include "config.h" etc — everything ends up in one file."""
+    """Drop #include "config.h" etc - everything ends up in one file."""
     out = []
     for line in text.splitlines():
         s = line.strip()
@@ -54,7 +52,7 @@ def strip_guards(text: str) -> str:
 
 
 HEADER = """/*******************************************************************************
- * FITALIS — Smart Medicine Reminder
+ * FITALIS - Smart Medicine Reminder
  * Pengingat Minum Obat berbasis ESP32 DevKit V1
  * -----------------------------------------------------------------------------
  * Versi    : {version}
@@ -62,7 +60,7 @@ HEADER = """/*******************************************************************
  * Serial   : 115200 baud
  *
  * CARA PAKAI:
- *   1. Edit "BAGIAN 1 — KONFIGURASI" di bawah: isi STA_SSID dan STA_PASSWORD
+ *   1. Edit "BAGIAN 1 - KONFIGURASI" di bawah: isi STA_SSID dan STA_PASSWORD
  *      dengan WiFi kamu (atau set WIFI_MODE ke MODE_AP untuk mode hotspot).
  *   2. Upload ke ESP32 lewat Arduino IDE.
  *   3. Buka Serial Monitor (115200). IP address akan muncul di situ.
@@ -85,49 +83,49 @@ HEADER = """/*******************************************************************
 #include <time.h>
 
 /* =========================================================================
- * BAGIAN 1 — KONFIGURASI  (EDIT DI SINI)
+ * BAGIAN 1 - KONFIGURASI  (EDIT DI SINI)
  * ========================================================================= */
 
 {config_body}
 
 /* =========================================================================
- * BAGIAN 2 — HEADER: SCHEDULE
+ * BAGIAN 2 - HEADER: SCHEDULE
  * ========================================================================= */
 
 {schedule_h}
 
 /* =========================================================================
- * BAGIAN 3 — HEADER: REMINDER
+ * BAGIAN 3 - HEADER: REMINDER
  * ========================================================================= */
 
 {reminder_h}
 
 /* =========================================================================
- * BAGIAN 4 — HEADER: WEB
+ * BAGIAN 4 - HEADER: WEB
  * ========================================================================= */
 
 {web_h}
 
 /* =========================================================================
- * BAGIAN 5 — SCHEDULE (penyimpanan jadwal di flash)
+ * BAGIAN 5 - SCHEDULE (penyimpanan jadwal di flash)
  * ========================================================================= */
 
 {schedule_cpp}
 
 /* =========================================================================
- * BAGIAN 6 — REMINDER (mesin alarm + jam)
+ * BAGIAN 6 - REMINDER (mesin alarm + jam)
  * ========================================================================= */
 
 {reminder_cpp}
 
 /* =========================================================================
- * BAGIAN 7 — WEB SERVER + DASHBOARD
+ * BAGIAN 7 - WEB SERVER + DASHBOARD
  * ========================================================================= */
 
 {web_cpp}
 
 /* =========================================================================
- * BAGIAN 8 — MAIN (setup + loop)
+ * BAGIAN 8 - MAIN (setup + loop)
  * ========================================================================= */
 
 {main_cpp}
@@ -160,12 +158,8 @@ def main() -> int:
     ino = build()
 
     os.makedirs(OUT_DIR, exist_ok=True)
-    ino_path = os.path.join(OUT_DIR, "FITALIS.ino")
+    ino_path = os.path.join(OUT_DIR, "FITALIS_core.ino")
     with open(ino_path, "w", encoding="utf-8") as f:
-        f.write(ino)
-
-    os.makedirs(os.path.join(CI_PROJ, "src"), exist_ok=True)
-    with open(os.path.join(CI_PROJ, "src", "main.cpp"), "w", encoding="utf-8") as f:
         f.write(ino)
 
     print(f"built {ino_path}")
