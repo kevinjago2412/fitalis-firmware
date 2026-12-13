@@ -2,6 +2,8 @@
 
 ESP32 based medicine reminder and monitoring prototype with a color TFT interface, physical buttons, medicine stock tracking, heart rate and SpO2 sensing, GPS location sharing, a local web dashboard, Telegram control, and an optional AI assistant.
 
+![FITALIS smart medicine monitoring box prototype](docs/images/fitalis-prototype.jpg)
+
 FITALIS was mentored for SMP Al Azhar Syifa Budi Cibinong at I-Rotation Malaysia in November 2026, where it won **2nd Place, Best Future Technology**.
 
 ## Current firmware: V5.1
